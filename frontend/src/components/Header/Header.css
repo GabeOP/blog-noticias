@@ -51,13 +51,13 @@ header div {
   background-color: #4ea535;
 }
 
-#btnPagInicial {
+#btnPagInicial, #btnPerfil {
   background-color: rgb(130, 145, 182);
   font-weight: 500;
   font-size: 0.85rem;
 }
 
-#btnPagInicial:hover {
+#btnPagInicial:hover, #btnPerfil:hover {
   background-color: #6b7c9f;
 }
 
@@ -71,7 +71,7 @@ header div {
   background-color: #b91c1c;
 }
 
-#btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial {
+#btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial, #btnPerfil {
   cursor: pointer;
   color: white;
   border: none;

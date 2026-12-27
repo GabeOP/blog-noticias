@@ -8,6 +8,7 @@ import { CriarPost } from './pages/CriarPost/CriarPost.jsx';
 import { EditarPost } from './pages/EditarPost/EditarPost.jsx';
 import { GerenciarUsuarios } from './pages/GerenciarUsuarios/GerenciarUsuarios.jsx';
 import { Salvos } from './pages/Salvos/Salvos.jsx';
+import { Perfil } from './pages/Perfil/Perfil.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.jsx';
 
@@ -54,6 +55,14 @@ function AppLayout() {
           element={
             <ProtectedRoute requiredPermission="USER_READ">
               <GerenciarUsuarios />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
             </ProtectedRoute>
           }
         />
