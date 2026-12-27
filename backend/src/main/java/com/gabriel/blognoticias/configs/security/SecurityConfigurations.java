@@ -57,6 +57,7 @@ public class SecurityConfigurations {
                     .requestMatchers(HttpMethod.DELETE, "/post/**").authenticated()
                     .requestMatchers(HttpMethod.POST, "/comentario", "/comentario/**").authenticated()
                     .requestMatchers(HttpMethod.DELETE, "/comentario/**").authenticated()
+                    .requestMatchers("/favoritos", "/favoritos/**").authenticated()
                     .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                     .anyRequest().authenticated()
             )

@@ -10,11 +10,13 @@ import {
   Trash2,
   Edit3,
   AlertCircle,
-  ChevronsUp
+  ChevronsUp,
+  Bookmark
 } from 'lucide-react';
 import { getImageUrl } from '../../utils/imageUrl';
 import { ConfirmPopover } from '../../components/ConfirmPopover/ConfirmPopover';
 import { MarkdownContent } from '../../components/MarkdownContent/MarkdownContent';
+import { getFavoritoIds, toggleFavorito } from '../../services/favoritoService';
 import './DetalhesPost.css';
 
 export function DetalhesPost() {
@@ -30,6 +32,8 @@ export function DetalhesPost() {
   const [enviandoComentario, setEnviandoComentario] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [upvotingPost, setUpvotingPost] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const [savingPost, setSavingPost] = useState(false);
 
   // Estados de confirmação de exclusão sem alert nativo
   const [showDeletePostConfirm, setShowDeletePostConfirm] = useState(false);
@@ -79,6 +83,49 @@ export function DetalhesPost() {
   useEffect(() => {
     fetchPost();
   }, [postagem_id]);
+
+  useEffect(() => {
+    if (!user || !postagem_id) {
+      setIsSaved(false);
+      return;
+    }
+
+    const checkSaved = async () => {
+      try {
+        const ids = await getFavoritoIds();
+        setIsSaved(Array.isArray(ids) && ids.includes(postagem_id));
+      } catch (err) {
+        console.error('Erro ao verificar se post está salvo:', err);
+      }
+    };
+
+    checkSaved();
+  }, [user, postagem_id]);
+
+  const handleToggleSavePost = async () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    if (savingPost || !postagem_id) return;
+
+    const previousSaved = isSaved;
+    setIsSaved(!previousSaved);
+    setSavingPost(true);
+
+    try {
+      const res = await toggleFavorito(postagem_id);
+      if (res && typeof res.salvo === 'boolean') {
+        setIsSaved(res.salvo);
+      }
+    } catch (err) {
+      console.error('Erro ao salvar publicação:', err);
+      setIsSaved(previousSaved);
+    } finally {
+      setSavingPost(false);
+    }
+  };
 
   const handleUpvotePost = async () => {
     if (!user) {
@@ -404,7 +451,7 @@ export function DetalhesPost() {
           <MarkdownContent content={data.conteudo} />
         </div>
 
-        {/* Rodapé da Postagem com Upvote */}
+        {/* Rodapé da Postagem com Upvote e Favoritar */}
         <div className="artigo-rodape">
           <button
             type="button"
@@ -415,6 +462,17 @@ export function DetalhesPost() {
           >
             <ChevronsUp size={18} />
             <span>{data.upCount || 0}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`btn-post-save ${isSaved ? 'active' : ''}`}
+            onClick={handleToggleSavePost}
+            disabled={savingPost}
+            title={isSaved ? 'Remover dos salvos' : 'Salvar publicação'}
+          >
+            <Bookmark size={18} fill={isSaved ? 'currentColor' : 'none'} />
+            <span>{isSaved ? 'Salvo' : 'Salvar'}</span>
           </button>
         </div>
       </article>

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { PostCard } from '../../components/PostCard/PostCard';
 import { useAuth } from '../../context/AuthContext';
+import { getFavoritoIds, toggleFavorito } from '../../services/favoritoService';
 import API from '../../axios/config';
 import {
   PenTool,
@@ -18,6 +19,7 @@ import './Home.css';
 export function Home() {
   const { user, hasPermission } = useAuth();
   const [data, setData] = useState([]);
+  const [savedIds, setSavedIds] = useState(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -54,6 +56,24 @@ export function Home() {
 
     fetchData();
   }, [currentPage, sortDirection, searchQuery, navigate]);
+
+  useEffect(() => {
+    if (!user) {
+      setSavedIds(new Set());
+      return;
+    }
+
+    const fetchSavedIds = async () => {
+      try {
+        const ids = await getFavoritoIds();
+        setSavedIds(new Set(Array.isArray(ids) ? ids : []));
+      } catch (err) {
+        console.error('Erro ao buscar posts salvos:', err);
+      }
+    };
+
+    fetchSavedIds();
+  }, [user]);
 
   const parsePostDate = (dataVal) => {
     if (!dataVal) return 0;
@@ -119,6 +139,50 @@ export function Home() {
 
   const handleDeletePost = (deletedId) => {
     setData((prev) => prev.filter((p) => p.id !== deletedId));
+  };
+
+  const handleToggleSave = async (postId) => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    const wasSaved = savedIds.has(postId);
+    setSavedIds((prev) => {
+      const next = new Set(prev);
+      if (wasSaved) {
+        next.delete(postId);
+      } else {
+        next.add(postId);
+      }
+      return next;
+    });
+
+    try {
+      const res = await toggleFavorito(postId);
+      if (res && typeof res.salvo === 'boolean') {
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (res.salvo) {
+            next.add(postId);
+          } else {
+            next.delete(postId);
+          }
+          return next;
+        });
+      }
+    } catch (err) {
+      console.error('Erro ao atualizar favorito:', err);
+      setSavedIds((prev) => {
+        const next = new Set(prev);
+        if (wasSaved) {
+          next.add(postId);
+        } else {
+          next.delete(postId);
+        }
+        return next;
+      });
+    }
   };
 
   const handlePrevPage = () => {
@@ -219,6 +283,8 @@ export function Home() {
                 dataPostagem={item.dataPostagem}
                 upCount={item.upCount}
                 upvotes={item.upvotes}
+                isSaved={savedIds.has(item.id)}
+                onToggleSave={handleToggleSave}
                 onDelete={handleDeletePost}
               />
             ))
