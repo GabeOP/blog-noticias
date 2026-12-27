@@ -7,6 +7,7 @@ import { DetalhesPost } from './pages/DetalhesPost/DetalhesPost.jsx';
 import { CriarPost } from './pages/CriarPost/CriarPost.jsx';
 import { EditarPost } from './pages/EditarPost/EditarPost.jsx';
 import { GerenciarUsuarios } from './pages/GerenciarUsuarios/GerenciarUsuarios.jsx';
+import { Salvos } from './pages/Salvos/Salvos.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.jsx';
 
@@ -24,6 +25,14 @@ function AppLayout() {
         <Route path="/login" element={<PaginaLogin />} />
         <Route path="/cadastro" element={<PaginaCadastro />} />
         <Route path="/post" element={<DetalhesPost />} />
+        <Route
+          path="/salvos"
+          element={
+            <ProtectedRoute>
+              <Salvos />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/post/editar"
           element={
