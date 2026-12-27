@@ -3,7 +3,7 @@
 .markdown-content {
   font-size: 1.05rem;
   line-height: 1.78;
-  color: #334155;
+  color: var(--text-secondary);
   word-break: break-word;
 }
 
@@ -17,7 +17,7 @@
 
 /* Cabeçalhos */
 .md-heading {
-  color: #0f172a;
+  color: var(--text-heading);
   font-weight: 700;
   line-height: 1.3;
   margin-top: 1.6em;
@@ -27,13 +27,13 @@
 .md-h1 {
   font-size: 1.75rem;
   padding-bottom: 0.3em;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-default);
 }
 
 .md-h2 {
   font-size: 1.45rem;
   padding-bottom: 0.25em;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .md-h3 {
@@ -44,7 +44,7 @@
 .md-h5,
 .md-h6 {
   font-size: 1.05rem;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 /* Parágrafos */
@@ -54,7 +54,7 @@
 
 /* Negrito, Itálico, Tachado e Destaque */
 .markdown-content strong {
-  color: #0f172a;
+  color: var(--text-heading);
   font-weight: 700;
 }
 
@@ -63,20 +63,20 @@
 }
 
 .markdown-content del {
-  color: #64748b;
+  color: var(--text-muted);
   text-decoration: line-through;
 }
 
 .md-highlight {
-  background-color: #fef08a;
-  color: #1e293b;
+  background-color: var(--highlight-bg);
+  color: var(--highlight-text);
   padding: 1px 5px;
   border-radius: 3px;
 }
 
 /* Links */
 .md-link {
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -84,16 +84,16 @@
 }
 
 .md-link:hover {
-  color: #1e3a8a;
+  color: var(--accent-text-hover);
 }
 
 /* Citações */
 .md-blockquote {
   margin: 1.25em 0;
   padding: 12px 18px;
-  border-left: 4px solid rgb(59, 89, 152);
-  background-color: #f8fafc;
-  color: #475569;
+  border-left: 4px solid var(--accent);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-body);
   font-style: italic;
   border-radius: 0 4px 4px 0;
 }
@@ -122,44 +122,44 @@
 }
 
 .md-task-checkbox {
-  accent-color: rgb(59, 89, 152);
+  accent-color: var(--accent);
   cursor: default;
   transform: translateY(1px);
 }
 
 .md-task-done {
   text-decoration: line-through;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* Código Inline e Blocos de Código */
 .md-inline-code {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.88em;
-  background-color: #f1f5f9;
-  color: #be123c;
+  background-color: var(--inline-code-bg);
+  color: var(--inline-code-text);
   padding: 2px 6px;
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--inline-code-border);
 }
 
 .md-code-block-wrapper {
   margin: 1.25em 0;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid #1e293b;
-  background-color: #0f172a;
+  border: 1px solid var(--code-block-border);
+  background-color: var(--code-block-bg);
 }
 
 .md-code-lang {
-  background-color: #1e293b;
-  color: #94a3b8;
+  background-color: var(--code-block-header-bg);
+  color: var(--code-block-lang);
   font-size: 0.75rem;
   font-family: 'Consolas', 'Monaco', monospace;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 6px 14px;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid var(--code-block-divider);
 }
 
 .md-code-block {
@@ -169,7 +169,7 @@
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.88rem;
   line-height: 1.6;
-  color: #e2e8f0;
+  color: var(--code-block-text);
 }
 
 /* Imagens no corpo do texto */
@@ -184,15 +184,15 @@
   max-width: 100%;
   max-height: 480px;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-default);
   object-fit: contain;
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
 }
 
 .md-figcaption {
   margin-top: 6px;
   font-size: 0.82rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-style: italic;
   text-align: center;
 }
@@ -200,7 +200,7 @@
 /* Divisor Horizontal */
 .md-hr {
   border: none;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-default);
   margin: 1.8em 0;
 }
 
@@ -218,17 +218,17 @@
 
 .md-table th,
 .md-table td {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   padding: 8px 12px;
   text-align: left;
 }
 
 .md-table th {
-  background-color: #f1f5f9;
-  color: #0f172a;
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-heading);
   font-weight: 600;
 }
 
 .md-table tr:nth-child(even) td {
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
 }
