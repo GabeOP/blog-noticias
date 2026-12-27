@@ -2,10 +2,10 @@
 
 .confirm-popover {
   position: absolute;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
   padding: 12px 14px;
   width: 220px;
   z-index: 999;
@@ -38,7 +38,7 @@
   right: 12px;
   border-width: 6px;
   border-style: solid;
-  border-color: #ffffff transparent transparent transparent;
+  border-color: var(--bg-surface) transparent transparent transparent;
 }
 .confirm-popover.align-top-right::before {
   content: '';
@@ -47,7 +47,7 @@
   right: 11px;
   border-width: 7px;
   border-style: solid;
-  border-color: #cbd5e1 transparent transparent transparent;
+  border-color: var(--border-strong) transparent transparent transparent;
 }
 
 /* Alinhamento: abaixo e à direita */
@@ -65,7 +65,7 @@
   right: 12px;
   border-width: 6px;
   border-style: solid;
-  border-color: transparent transparent #ffffff transparent;
+  border-color: transparent transparent var(--bg-surface) transparent;
 }
 .confirm-popover.align-bottom-right::before,
 .confirm-popover.align-right::before {
@@ -75,7 +75,7 @@
   right: 11px;
   border-width: 7px;
   border-style: solid;
-  border-color: transparent transparent #cbd5e1 transparent;
+  border-color: transparent transparent var(--border-strong) transparent;
 }
 
 /* Alinhamento: acima e centralizado */
@@ -95,13 +95,13 @@
 .confirm-popover-title {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-heading);
   line-height: 1.3;
 }
 
 .confirm-popover-desc {
   font-size: 0.74rem;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.35;
 }
 
@@ -112,9 +112,9 @@
 }
 
 .btn-popover-cancel {
-  background-color: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: #475569;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-body);
   font-size: 0.76rem;
   font-weight: 600;
   padding: 4px 8px;
@@ -125,13 +125,13 @@
 }
 
 .btn-popover-cancel:hover {
-  background-color: #e2e8f0;
-  color: #1e293b;
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .btn-popover-confirm {
-  background-color: #dc2626;
-  border: 1px solid #b91c1c;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-hover);
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 600;
@@ -143,7 +143,7 @@
 }
 
 .btn-popover-confirm:hover {
-  background-color: #b91c1c;
+  background-color: var(--danger-hover);
 }
 
 .btn-popover-confirm:disabled,
@@ -151,4 +151,3 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-

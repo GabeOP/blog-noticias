@@ -8,6 +8,8 @@ import { CriarPost } from './pages/CriarPost/CriarPost.jsx';
 import { EditarPost } from './pages/EditarPost/EditarPost.jsx';
 import { GerenciarUsuarios } from './pages/GerenciarUsuarios/GerenciarUsuarios.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import { ThemeToggle } from './components/ThemeToggle/ThemeToggle.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.jsx';
 
 function AppLayout() {
@@ -17,7 +19,7 @@ function AppLayout() {
 
   return (
     <>
-      {showHeader && <Header />}
+      {showHeader ? <Header /> : <ThemeToggle variant="floating" />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/page/:pageNumber" element={<Home />} />
@@ -55,11 +57,13 @@ function AppLayout() {
 
 function AppRoutes() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <AppLayout />
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <AppLayout />
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
