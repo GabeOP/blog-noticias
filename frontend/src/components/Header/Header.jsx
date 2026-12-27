@@ -37,6 +37,7 @@ export const Header = () => {
             <Link to="/adm/usuarios" id="btnGerenciar">Gerenciar</Link>
           )}
           <Link to="/" id='btnPagInicial'>Página inicial</Link>
+          <Link to="/perfil" id="btnPerfil">Perfil</Link>
           <a href="#logout" id="btnSair" onClick={handleLogout}>Sair</a>
         </nav>
       </div>

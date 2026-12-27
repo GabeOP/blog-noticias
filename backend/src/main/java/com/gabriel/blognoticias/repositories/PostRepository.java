@@ -20,4 +20,6 @@ public interface PostRepository extends JpaRepository<Post, UUID> {
       countQuery = "SELECT count(p) FROM Post p WHERE (:search IS NULL OR :search = '' OR LOWER(p.titulo) LIKE LOWER(CONCAT('%', :search, '%')))"
   )
   Page<Post> searchPosts(@Param("search") String search, Pageable pageable);
+
+  List<Post> findByAutorIdOrderByDataPostagemDesc(UUID autorId);
 }
