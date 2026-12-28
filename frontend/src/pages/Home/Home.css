@@ -23,8 +23,8 @@
 
 /* Barra de Ferramentas / Filtros */
 .home-toolbar {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   padding: 14px 18px;
   display: flex;
@@ -32,26 +32,28 @@
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .home-search-box {
   display: flex;
   align-items: center;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   padding: 8px 12px;
   gap: 8px;
   flex: 1;
   max-width: 420px;
+  color: var(--text-muted);
   transition: all 0.2s ease;
 }
 
 .home-search-box:focus-within {
-  background: #ffffff;
-  border-color: rgb(59, 89, 152);
-  box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.12);
+  background: var(--bg-input);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring-subtle);
 }
 
 .home-search-box input {
@@ -60,28 +62,32 @@
   outline: none;
   width: 100%;
   font-size: 0.9rem;
-  color: #1e293b;
+  color: var(--text-primary);
   font-family: inherit;
+}
+
+.home-search-box input::placeholder {
+  color: var(--text-subtle);
 }
 
 .btn-clear-search {
   background: none;
   border: none;
   cursor: pointer;
-  color: #94a3b8;
+  color: var(--text-subtle);
   display: flex;
   align-items: center;
   padding: 2px;
 }
 
 .btn-clear-search:hover {
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .btn-sort-toggle {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
   padding: 8px 14px;
   border-radius: 4px;
   font-size: 0.88rem;
@@ -95,19 +101,19 @@
 }
 
 .btn-sort-toggle:hover {
-  background-color: #f8fafc;
-  border-color: rgb(59, 89, 152);
-  color: rgb(59, 89, 152);
+  background-color: var(--bg-surface-alt);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .home-empty,
 .home-loading {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   padding: 48px 24px;
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -122,9 +128,9 @@
 }
 
 .pagination-btn {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
   padding: 8px 16px;
   border-radius: 4px;
   font-size: 0.9rem;
@@ -137,20 +143,20 @@
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  color: rgb(59, 89, 152);
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-hover);
+  color: var(--accent-text);
 }
 
 .pagination-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
 }
 
 .pagination-indicator {
   font-size: 0.9rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -162,15 +168,16 @@
 }
 
 .sidebar-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .sidebar-card-header {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--header-bg);
   color: #ffffff;
   padding: 12px 16px;
 }
@@ -183,7 +190,7 @@
 
 .sidebar-card-body {
   padding: 16px;
-  color: #475569;
+  color: var(--text-body);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -201,20 +208,20 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #334155;
+  color: var(--text-secondary);
   text-decoration: none;
   padding: 8px 10px;
   border-radius: 4px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-default);
   font-weight: 500;
   transition: all 0.2s;
 }
 
 .sidebar-links-list li a:hover {
-  background-color: #e0e7ff;
-  color: rgb(59, 89, 152);
-  border-color: #c7d2fe;
+  background-color: var(--accent-soft-bg-strong);
+  color: var(--accent-text);
+  border-color: var(--accent-soft-border-strong);
 }
 
 /* Responsividade */

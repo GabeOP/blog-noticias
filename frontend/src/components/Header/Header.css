@@ -1,16 +1,17 @@
 /* Header.css - Estilo minimalista clássico */
 
 header {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--header-bg);
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 24px;
   color: white;
   box-sizing: border-box;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   flex-wrap: wrap;
   gap: 12px;
+  transition: background-color 0.2s ease;
 }
 
 header div {
@@ -40,7 +41,7 @@ header div {
 }
 
 #btnCriarPost, #btnGerenciar {
-  background-color: rgb(94, 185, 64);
+  background-color: var(--success-bg);
   text-transform: uppercase;
   font-weight: 600;
   font-size: 0.82rem;
@@ -48,27 +49,27 @@ header div {
 }
 
 #btnCriarPost:hover, #btnGerenciar:hover {
-  background-color: #4ea535;
+  background-color: var(--success-hover);
 }
 
-#btnPagInicial, #btnPerfil, #btnSalvos {
-  background-color: rgb(130, 145, 182);
+#btnPagInicial {
+  background-color: var(--nav-secondary-bg);
   font-weight: 500;
   font-size: 0.85rem;
 }
 
-#btnPagInicial:hover, #btnPerfil:hover, #btnSalvos:hover {
-  background-color: #6b7c9f;
+#btnPagInicial:hover {
+  background-color: var(--nav-secondary-hover);
 }
 
 #btnSair {
-  background-color: rgb(220, 38, 38);
+  background-color: var(--danger-bg);
   font-weight: 500;
   font-size: 0.85rem;
 }
 
 #btnSair:hover {
-  background-color: #b91c1c;
+  background-color: var(--danger-hover);
 }
 
 #btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial, #btnPerfil, #btnSalvos {

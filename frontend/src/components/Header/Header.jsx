@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import "./Header.css";
 
 export const Header = () => {
@@ -38,7 +39,7 @@ export const Header = () => {
           )}
           <Link to="/salvos" id="btnSalvos">Salvos</Link>
           <Link to="/" id='btnPagInicial'>Página inicial</Link>
-          <Link to="/perfil" id="btnPerfil">Perfil</Link>
+          <ThemeToggle variant="header" />
           <a href="#logout" id="btnSair" onClick={handleLogout}>Sair</a>
         </nav>
       </div>

@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -21,17 +21,18 @@
 
 .btn-voltar-feed:hover {
   text-decoration: underline;
-  color: #1e293b;
+  color: var(--text-heading);
 }
 
 /* Cartão do Artigo */
 .artigo-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   padding: 32px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 30px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .artigo-cabecalho-linha {
@@ -46,7 +47,7 @@
 .artigo-titulo {
   font-size: 2.2rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-heading);
   line-height: 1.25;
   margin: 0;
   flex: 1;
@@ -74,37 +75,37 @@
 }
 
 .btn-artigo-editar {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
 }
 
 .btn-artigo-editar:hover {
-  background-color: #eff6ff;
-  border-color: #3b5998;
-  color: #3b5998;
+  background-color: var(--accent-soft-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-artigo-excluir {
-  background-color: #fff1f2;
-  border: 1px solid #fecdd3;
-  color: #e11d48;
+  background-color: var(--danger-soft-bg-alt);
+  border: 1px solid var(--danger-soft-border);
+  color: var(--danger-rose-text);
 }
 
 .btn-artigo-excluir:hover {
-  background-color: #ffe4e6;
-  border-color: #fda4af;
-  color: #be123c;
+  background-color: var(--danger-soft-bg-hover);
+  border-color: var(--danger-soft-border-strong);
+  color: var(--danger-rose-hover);
 }
 
 .artigo-meta {
   display: flex;
   align-items: center;
   gap: 18px;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.88rem;
   padding-bottom: 20px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
@@ -116,7 +117,7 @@
 }
 
 .artigo-autor-destaque {
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -126,13 +127,13 @@
   object-fit: cover;
   border-radius: 4px;
   margin-bottom: 24px;
-  background-color: #f1f5f9;
+  background-color: var(--bg-surface-subtle);
 }
 
 .artigo-corpo {
   font-size: 1.05rem;
   line-height: 1.75;
-  color: #334155;
+  color: var(--text-secondary);
   word-break: break-word;
   margin-bottom: 24px;
 }
@@ -143,16 +144,16 @@
   align-items: center;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .btn-post-upvote {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  color: #334155;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
   padding: 8px 16px;
   border-radius: 4px;
   font-size: 0.95rem;
@@ -162,15 +163,15 @@
 }
 
 .btn-post-upvote:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-hover);
+  color: var(--text-heading);
 }
 
 .btn-post-upvote.active {
-  background-color: #eff6ff;
-  border-color: #3b5998;
-  color: #3b5998;
+  background-color: var(--accent-soft-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-post-save {
@@ -207,11 +208,12 @@
 
 /* Seção de Comentários */
 .comentarios-secao {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   padding: 28px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .comentarios-secao-header {
@@ -226,7 +228,7 @@
 .comentarios-secao-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #0f172a;
+  color: var(--text-heading);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -234,8 +236,8 @@
 
 .comentarios-ordem-aviso {
   font-size: 0.8rem;
-  color: #64748b;
-  background-color: #f1f5f9;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-subtle);
   padding: 3px 8px;
   border-radius: 3px;
   font-weight: 500;
@@ -254,17 +256,19 @@
   max-height: 180px;
   resize: vertical;
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   font-family: inherit;
   font-size: 0.95rem;
   box-sizing: border-box;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
 }
 
 .comentario-textarea:focus {
   outline: none;
-  border-color: rgb(59, 89, 152);
-  box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
 }
 
 .comentario-form-footer {
@@ -273,7 +277,7 @@
 }
 
 .btn-enviar-comentario {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--accent);
   color: #ffffff;
   border: none;
   padding: 8px 18px;
@@ -285,11 +289,11 @@
 }
 
 .btn-enviar-comentario:hover:not(:disabled) {
-  background-color: #2b4170;
+  background-color: var(--accent-hover);
 }
 
 .btn-enviar-comentario:disabled {
-  background-color: #94a3b8;
+  background-color: var(--text-subtle);
   cursor: not-allowed;
 }
 
@@ -301,8 +305,8 @@
 }
 
 .comentario-item {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-default);
   border-radius: 4px;
   padding: 14px 16px;
 }
@@ -316,17 +320,17 @@
 
 .comentario-autor {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-primary);
   font-size: 0.92rem;
 }
 
 .comentario-data {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.8rem;
 }
 
 .comentario-texto {
-  color: #334155;
+  color: var(--text-secondary);
   font-size: 0.92rem;
   line-height: 1.5;
   margin: 0 0 10px 0;
@@ -338,16 +342,16 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 6px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-default);
 }
 
 .btn-comentario-upvote {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #475569;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-body);
   padding: 3px 8px;
   border-radius: 3px;
   font-size: 0.8rem;
@@ -358,21 +362,21 @@
 }
 
 .btn-comentario-upvote:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  color: #1e293b;
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
 }
 
 .btn-comentario-upvote.active {
-  background-color: #eff6ff;
-  border-color: #3b5998;
-  color: #3b5998;
+  background-color: var(--accent-soft-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-deletar-comentario {
   background: none;
   border: none;
-  color: #dc2626;
+  color: var(--danger-text);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -384,12 +388,12 @@
 }
 
 .btn-deletar-comentario:hover {
-  background-color: #fee2e2;
+  background-color: var(--danger-soft-bg);
 }
 
 .comentarios-vazio {
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 24px;
   font-size: 0.92rem;
 }
