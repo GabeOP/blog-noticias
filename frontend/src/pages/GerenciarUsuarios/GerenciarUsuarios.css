@@ -683,3 +683,43 @@
   font-size: 0.95rem;
 }
 
+@media screen and (max-width: 640px) {
+  .iam-container {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  .iam-title-group h2 {
+    font-size: 1.4rem;
+  }
+
+  .iam-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iam-tabs-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .iam-tab-btn {
+    padding: 10px 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .iam-search-box {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iam-modal-overlay {
+    padding: 12px;
+  }
+}
+
