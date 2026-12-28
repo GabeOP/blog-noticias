@@ -132,3 +132,20 @@
 .salvos-empty-btn:hover {
   background-color: #2b4170;
 }
+
+@media screen and (max-width: 640px) {
+  .salvos-container {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  .salvos-title {
+    font-size: 1.4rem;
+  }
+
+  .salvos-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+}
