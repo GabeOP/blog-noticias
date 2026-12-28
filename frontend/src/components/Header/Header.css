@@ -1,107 +1,318 @@
-/* Header.css - Estilo minimalista clássico */
+/* Header.css - Header despoluído com dropdown do usuário (desktop) e menu hambúrguer (mobile) */
 
-header {
+.site-header-wrapper {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.site-header {
   background-color: rgb(59, 89, 152);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 24px;
-  color: white;
+  padding: 12px 24px;
+  color: #ffffff;
   box-sizing: border-box;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  flex-wrap: wrap;
-  gap: 12px;
+  width: 100%;
 }
 
-header div {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-#h1-header {
-  color: white;
+.header-logo {
+  color: #ffffff;
   text-decoration: none;
-}
-
-#h1-header h1 {
-  margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
-#usuario-container {
+/* Navegação Desktop */
+.header-desktop-nav {
   display: flex;
-  gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 12px;
 }
 
-#btnCriarPost, #btnGerenciar {
+.header-btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background-color: rgb(94, 185, 64);
-  text-transform: uppercase;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
   font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  box-sizing: border-box;
 }
 
-#btnCriarPost:hover, #btnGerenciar:hover {
+.header-btn-create:hover {
   background-color: #4ea535;
 }
 
-#btnPagInicial, #btnPerfil, #btnSalvos {
-  background-color: rgb(130, 145, 182);
-  font-weight: 500;
-  font-size: 0.85rem;
+.header-user-menu-anchor {
+  position: relative;
 }
 
-#btnPagInicial:hover, #btnPerfil:hover, #btnSalvos:hover {
-  background-color: #6b7c9f;
-}
-
-#btnSair {
-  background-color: rgb(220, 38, 38);
-  font-weight: 500;
-  font-size: 0.85rem;
-}
-
-#btnSair:hover {
-  background-color: #b91c1c;
-}
-
-#btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial, #btnPerfil, #btnSalvos {
-  cursor: pointer;
-  color: white;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 3px;
-  text-decoration: none;
+.header-user-trigger {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  padding: 7px 12px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
   transition: background-color 0.15s ease;
+  box-sizing: border-box;
 }
 
-@media screen and (max-width: 640px) {
-  header {
-    padding: 12px 14px;
-    justify-content: center;
+.header-user-trigger:hover,
+.header-user-trigger.open {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.header-user-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dropdown Desktop */
+.header-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 230px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  box-sizing: border-box;
+}
+
+.header-dropdown-info {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-dropdown-info strong {
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.header-dropdown-info span {
+  color: #64748b;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-dropdown-items {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.header-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+  box-sizing: border-box;
+}
+
+.header-dropdown-item svg {
+  flex-shrink: 0;
+  color: #475569;
+}
+
+.header-dropdown-item:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.header-dropdown-divider {
+  height: 1px;
+  background-color: #e2e8f0;
+}
+
+.header-dropdown-logout {
+  color: #dc2626;
+}
+
+.header-dropdown-logout svg {
+  color: #dc2626;
+}
+
+.header-dropdown-logout:hover {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+/* Botão Hambúrguer (oculto no desktop) */
+.header-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header-mobile-toggle:hover,
+.header-mobile-toggle.open {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Dropdown vertical Mobile */
+.header-mobile-menu {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  box-sizing: border-box;
+}
+
+.header-mobile-user {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-mobile-user strong {
+  color: #0f172a;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.header-mobile-user span {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.header-mobile-create-wrap {
+  padding: 12px 16px 4px 16px;
+}
+
+.header-mobile-create-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: rgb(94, 185, 64);
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.header-mobile-create-btn:hover {
+  background-color: #4ea535;
+}
+
+.header-mobile-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.header-mobile-item svg {
+  flex-shrink: 0;
+  color: #475569;
+}
+
+.header-mobile-item:hover {
+  background-color: #f8fafc;
+}
+
+.header-mobile-logout {
+  color: #dc2626;
+  border-bottom: none;
+}
+
+.header-mobile-logout svg {
+  color: #dc2626;
+}
+
+@media screen and (max-width: 768px) {
+  .site-header {
+    padding: 10px 16px;
   }
 
-  header div {
-    justify-content: center;
-    width: 100%;
+  .header-logo {
+    font-size: 1.35rem;
   }
 
-  header div span {
-    width: 100%;
-    text-align: center;
-    font-size: 0.88rem;
+  .header-desktop-nav {
+    display: none;
   }
 
-  #usuario-container {
-    justify-content: center;
-    width: 100%;
+  .header-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .header-mobile-menu {
+    display: flex;
   }
 }
