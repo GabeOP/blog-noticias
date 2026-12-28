@@ -5,6 +5,7 @@ import com.gabriel.blognoticias.models.dto.PerfilDTO;
 import com.gabriel.blognoticias.models.dto.PerfilUpdateDTO;
 import com.gabriel.blognoticias.models.dto.PostDTO;
 import com.gabriel.blognoticias.models.dto.SenhaUpdateDTO;
+import com.gabriel.blognoticias.models.dto.UsuarioResponseDTO;
 import com.gabriel.blognoticias.models.entities.Comentario;
 import com.gabriel.blognoticias.models.entities.Permission;
 import com.gabriel.blognoticias.models.entities.Post;
@@ -88,7 +89,7 @@ public class PerfilServiceTest {
   }
 
   @Test
-  void shouldReturnPerfilAtualWithCountsAndAuthorities() {
+  void shouldReturnPerfilAtualWithCounts() {
     when(usuarioRepository.findById(USER_ID)).thenReturn(Optional.of(usuario));
     when(postRepository.findByAutorIdOrderByDataPostagemDesc(USER_ID)).thenReturn(List.of(post));
     when(comentarioRepository.findByAutorComentarioIdOrderByDataComentarioDesc(USER_ID)).thenReturn(List.of(comentario));
@@ -98,8 +99,6 @@ public class PerfilServiceTest {
     assertEquals(USER_ID, perfil.getId());
     assertEquals("gabriel", perfil.getNome());
     assertEquals("gabriel@teste.com", perfil.getEmail());
-    assertTrue(perfil.getRoles().contains("ROLE_COMUM"));
-    assertTrue(perfil.getPermissions().contains("POST_CREATE"));
     assertEquals(1, perfil.getTotalPosts());
     assertEquals(1, perfil.getTotalComentarios());
   }
@@ -168,6 +167,7 @@ public class PerfilServiceTest {
     PostDTO postDTO = new PostDTO();
     postDTO.setId(post.getId());
     postDTO.setTitulo(post.getTitulo());
+    postDTO.setAutor(new UsuarioResponseDTO(USER_ID, "gabriel"));
 
     when(usuarioRepository.findById(USER_ID)).thenReturn(Optional.of(usuario));
     when(postRepository.findByAutorIdOrderByDataPostagemDesc(USER_ID)).thenReturn(List.of(post));
@@ -177,6 +177,7 @@ public class PerfilServiceTest {
 
     assertEquals(1, result.size());
     assertEquals("Título do Post", result.get(0).getTitulo());
+    assertNull(result.get(0).getAutor());
   }
 
   @Test

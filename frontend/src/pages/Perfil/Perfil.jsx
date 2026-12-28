@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import { perfilService } from '../../services/perfilService';
 import {
   User,
-  Shield,
-  Key,
   FileText,
   MessageSquare,
   ThumbsUp,
@@ -181,17 +179,11 @@ export const Perfil = () => {
     );
   }
 
-  const roles = perfil?.roles || [];
-  const permissions = perfil?.permissions || [];
-
   return (
     <div className="perfil-container">
       {/* Cabeçalho / Resumo */}
       <section className="perfil-summary-card">
         <div className="perfil-identity">
-          <div className="perfil-avatar">
-            {perfil?.nome?.substring(0, 2).toUpperCase() || <User size={28} />}
-          </div>
           <div>
             <h2>{perfil?.nome}</h2>
             <p className="perfil-email">{perfil?.email}</p>
@@ -211,47 +203,6 @@ export const Perfil = () => {
             <div>
               <strong>{perfil?.totalComentarios ?? comentarios.length}</strong>
               <span>Comentários</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="perfil-authorities">
-          <div className="perfil-authority-group">
-            <span className="perfil-authority-label">
-              <Shield size={14} /> Cargos (Roles)
-            </span>
-            <div className="perfil-badges">
-              {roles.length === 0 ? (
-                <span className="perfil-muted">Nenhum cargo atribuído</span>
-              ) : (
-                roles.map((r) => (
-                  <span
-                    key={r}
-                    className={`perfil-role-badge ${
-                      r === 'ROLE_ADMIN' ? 'admin' : r === 'ROLE_COMUM' ? 'comum' : 'custom'
-                    }`}
-                  >
-                    {r}
-                  </span>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="perfil-authority-group">
-            <span className="perfil-authority-label">
-              <Key size={14} /> Permissões
-            </span>
-            <div className="perfil-badges">
-              {permissions.length === 0 ? (
-                <span className="perfil-muted">Nenhuma permissão granular</span>
-              ) : (
-                permissions.map((p) => (
-                  <span key={p} className="perfil-perm-chip">
-                    {p}
-                  </span>
-                ))
-              )}
             </div>
           </div>
         </div>

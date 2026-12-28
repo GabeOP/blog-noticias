@@ -7,7 +7,6 @@ import com.gabriel.blognoticias.models.dto.PerfilDTO;
 import com.gabriel.blognoticias.models.dto.PerfilUpdateDTO;
 import com.gabriel.blognoticias.models.dto.PostDTO;
 import com.gabriel.blognoticias.models.dto.SenhaUpdateDTO;
-import com.gabriel.blognoticias.models.dto.UsuarioAuthDTO;
 import com.gabriel.blognoticias.models.entities.Usuario;
 import com.gabriel.blognoticias.services.PerfilService;
 import jakarta.servlet.http.HttpServletResponse;
@@ -37,7 +36,7 @@ public class PerfilController {
   }
 
   @PutMapping
-  public ResponseEntity<UsuarioAuthDTO> atualizarPerfil(
+  public ResponseEntity<PerfilDTO> atualizarPerfil(
       @RequestBody PerfilUpdateDTO dto,
       HttpServletResponse response) {
     Usuario usuarioAtualizado = perfilService.atualizarPerfil(dto);
@@ -52,14 +51,7 @@ public class PerfilController {
         .build();
     response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
 
-    UsuarioAuthDTO authDTO = new UsuarioAuthDTO(
-        usuarioAtualizado.getId(),
-        usuarioAtualizado.getNome(),
-        usuarioAtualizado.getEmail(),
-        perfilService.extractRoles(usuarioAtualizado),
-        perfilService.extractPermissions(usuarioAtualizado)
-    );
-    return ResponseEntity.ok(authDTO);
+    return ResponseEntity.ok(perfilService.getPerfilAtual());
   }
 
   @PutMapping("/senha")

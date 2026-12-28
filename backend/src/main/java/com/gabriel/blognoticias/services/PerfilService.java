@@ -6,9 +6,7 @@ import com.gabriel.blognoticias.models.dto.PerfilUpdateDTO;
 import com.gabriel.blognoticias.models.dto.PostDTO;
 import com.gabriel.blognoticias.models.dto.SenhaUpdateDTO;
 import com.gabriel.blognoticias.models.entities.Comentario;
-import com.gabriel.blognoticias.models.entities.Permission;
 import com.gabriel.blognoticias.models.entities.Post;
-import com.gabriel.blognoticias.models.entities.Role;
 import com.gabriel.blognoticias.models.entities.Usuario;
 import com.gabriel.blognoticias.models.exception.CampoNaoPreenchidoException;
 import com.gabriel.blognoticias.models.exception.JaCadastradoException;
@@ -24,9 +22,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -61,8 +57,6 @@ public class PerfilService {
         usuario.getId(),
         usuario.getNome(),
         usuario.getEmail(),
-        extractRoles(usuario),
-        extractPermissions(usuario),
         totalPosts,
         totalComentarios
     );
@@ -122,6 +116,7 @@ public class PerfilService {
 
     return posts.stream().map(post -> {
       PostDTO dto = modelMapper.map(post, PostDTO.class);
+      dto.setAutor(null);
       dto.setUpvotes(post.getUpvotes());
       dto.setUpCount(post.getUpCount());
       return dto;
@@ -152,21 +147,5 @@ public class PerfilService {
     Usuario principal = (Usuario) auth.getPrincipal();
     return usuarioRepository.findById(principal.getId())
         .orElseThrow(() -> new NaoEncontradoException("Usuário não encontrado."));
-  }
-
-  public Set<String> extractRoles(Usuario usuario) {
-    return usuario.getRoles() != null
-        ? usuario.getRoles().stream().map(Role::getNome).collect(Collectors.toSet())
-        : Collections.emptySet();
-  }
-
-  public Set<String> extractPermissions(Usuario usuario) {
-    return usuario.getRoles() != null
-        ? usuario.getRoles().stream()
-            .filter(r -> r.getPermissions() != null)
-            .flatMap(r -> r.getPermissions().stream())
-            .map(Permission::getNome)
-            .collect(Collectors.toSet())
-        : Collections.emptySet();
   }
 }

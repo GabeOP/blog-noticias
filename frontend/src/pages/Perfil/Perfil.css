@@ -56,20 +56,6 @@
   gap: 16px;
 }
 
-.perfil-avatar {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background-color: rgb(59, 89, 152);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
 .perfil-identity h2 {
   margin: 0 0 4px;
   font-size: 1.45rem;
@@ -112,82 +98,10 @@
   color: #64748b;
 }
 
-.perfil-authorities {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border-top: 1px solid #f1f5f9;
-  padding-top: 16px;
-}
-
-.perfil-authority-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.perfil-authority-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.perfil-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.perfil-role-badge {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 4px;
-  font-size: 0.76rem;
-  font-weight: 600;
-}
-
-.perfil-role-badge.admin {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-}
-
-.perfil-role-badge.comum {
-  background-color: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-}
-
-.perfil-role-badge.custom {
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-}
-
-.perfil-perm-chip {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  padding: 2px 7px;
-  font-size: 0.74rem;
-  color: #334155;
-  font-family: monospace;
-}
-
-.perfil-muted {
-  color: #94a3b8;
-  font-size: 0.84rem;
-}
-
 /* Grid de Formulários */
 .perfil-forms-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
