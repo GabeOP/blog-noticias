@@ -7,6 +7,8 @@ import { DetalhesPost } from './pages/DetalhesPost/DetalhesPost.jsx';
 import { CriarPost } from './pages/CriarPost/CriarPost.jsx';
 import { EditarPost } from './pages/EditarPost/EditarPost.jsx';
 import { GerenciarUsuarios } from './pages/GerenciarUsuarios/GerenciarUsuarios.jsx';
+import { Salvos } from './pages/Salvos/Salvos.jsx';
+import { Perfil } from './pages/Perfil/Perfil.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { ThemeToggle } from './components/ThemeToggle/ThemeToggle.jsx';
@@ -26,6 +28,14 @@ function AppLayout() {
         <Route path="/login" element={<PaginaLogin />} />
         <Route path="/cadastro" element={<PaginaCadastro />} />
         <Route path="/post" element={<DetalhesPost />} />
+        <Route
+          path="/salvos"
+          element={
+            <ProtectedRoute>
+              <Salvos />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/post/editar"
           element={
@@ -47,6 +57,14 @@ function AppLayout() {
           element={
             <ProtectedRoute requiredPermission="USER_READ">
               <GerenciarUsuarios />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
             </ProtectedRoute>
           }
         />

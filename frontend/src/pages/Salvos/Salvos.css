@@ -1,0 +1,134 @@
+.salvos-container {
+  max-width: 852px;
+  margin: 28px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.salvos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.salvos-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(59, 89, 152);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.salvos-back-link:hover {
+  text-decoration: underline;
+}
+
+.salvos-header > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.salvos-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.salvos-count {
+  font-size: 0.88rem;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.salvos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.salvos-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.salvos-item-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #64748b;
+  padding-left: 4px;
+}
+
+.salvos-state {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 36px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.salvos-error {
+  color: #991b1b;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.salvos-empty {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.salvos-empty h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.salvos-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.salvos-empty-btn {
+  margin-top: 8px;
+  background-color: rgb(59, 89, 152);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.salvos-empty-btn:hover {
+  background-color: #2b4170;
+}

@@ -37,6 +37,7 @@ export const Header = () => {
           {hasPermission('USER_READ') && (
             <Link to="/adm/usuarios" id="btnGerenciar">Gerenciar</Link>
           )}
+          <Link to="/salvos" id="btnSalvos">Salvos</Link>
           <Link to="/" id='btnPagInicial'>Página inicial</Link>
           <ThemeToggle variant="header" />
           <a href="#logout" id="btnSair" onClick={handleLogout}>Sair</a>

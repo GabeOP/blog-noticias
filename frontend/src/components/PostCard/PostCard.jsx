@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Image, ArrowRight, Calendar, ChevronsUp, Edit3, Trash2 } from 'lucide-react';
+import { Image, ArrowRight, Calendar, ChevronsUp, Edit3, Trash2, Bookmark } from 'lucide-react';
 import { getImageUrl } from '../../utils/imageUrl';
 import { stripMarkdown } from '../../utils/markdown';
 import { useAuth } from '../../context/AuthContext';
 import { ConfirmPopover } from '../ConfirmPopover/ConfirmPopover';
+import { toggleFavorito } from '../../services/favoritoService';
 import API from '../../axios/config';
 import './PostCard.css';
 
@@ -18,6 +19,8 @@ export function PostCard({
   upCount = 0,
   upvotes = [],
   onDelete,
+  isSaved = false,
+  onToggleSave,
 }) {
   const { user, hasPermission, hasRole } = useAuth();
   const navigate = useNavigate();
@@ -25,10 +28,16 @@ export function PostCard({
   const [count, setCount] = useState(upCount || 0);
   const [hasUpvoted, setHasUpvoted] = useState(false);
   const [loadingUpvote, setLoadingUpvote] = useState(false);
+  const [saved, setSaved] = useState(Boolean(isSaved));
+  const [loadingSave, setLoadingSave] = useState(false);
 
   // Confirmação de exclusão sem alert nativo
   const [showConfirmDelete, setShowConfirmDelete] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setSaved(Boolean(isSaved));
+  }, [isSaved]);
 
   useEffect(() => {
     setCount(upCount || 0);
@@ -74,6 +83,39 @@ export function PostCard({
       setCount(previousCount);
     } finally {
       setLoadingUpvote(false);
+    }
+  };
+
+  const handleToggleSave = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    if (loadingSave) return;
+
+    if (onToggleSave) {
+      onToggleSave(id);
+      return;
+    }
+
+    const previousSaved = saved;
+    setSaved(!previousSaved);
+    setLoadingSave(true);
+
+    try {
+      const response = await toggleFavorito(id);
+      if (response && typeof response.salvo === 'boolean') {
+        setSaved(response.salvo);
+      }
+    } catch (err) {
+      console.error('Erro ao salvar publicação:', err);
+      setSaved(previousSaved);
+    } finally {
+      setLoadingSave(false);
     }
   };
 
@@ -171,6 +213,17 @@ export function PostCard({
             >
               <ChevronsUp size={15} />
               <span>{count}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`btn-card-save ${saved ? 'active' : ''}`}
+              onClick={handleToggleSave}
+              disabled={loadingSave}
+              title={saved ? 'Remover dos salvos' : 'Salvar publicação'}
+              aria-label={saved ? 'Remover dos salvos' : 'Salvar publicação'}
+            >
+              <Bookmark size={14} fill={saved ? 'currentColor' : 'none'} />
             </button>
 
             <span className="post-card-author">

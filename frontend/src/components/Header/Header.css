@@ -72,7 +72,7 @@ header div {
   background-color: var(--danger-hover);
 }
 
-#btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial {
+#btnCriarPost, #btnGerenciar, #btnSair, #btnPagInicial, #btnPerfil, #btnSalvos {
   cursor: pointer;
   color: white;
   border: none;
