@@ -8,15 +8,16 @@
 }
 
 .criar-post-card {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .criar-post-header {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--header-bg);
   color: #ffffff;
   padding: 18px 24px;
 }
@@ -45,15 +46,15 @@
 }
 
 .criar-post-alert.error {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
+  background-color: var(--danger-soft-bg);
+  color: var(--danger-alert-text);
+  border: 1px solid var(--danger-soft-border-strong);
 }
 
 .criar-post-alert.success {
-  background-color: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background-color: var(--alert-success-bg);
+  color: var(--alert-success-text);
+  border: 1px solid var(--alert-success-border);
 }
 
 .criar-post-form {
@@ -71,26 +72,28 @@
 .form-field label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .form-field input[type="text"],
 .form-field textarea {
   padding: 10px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   font-size: 0.95rem;
   font-family: inherit;
   box-sizing: border-box;
   width: 100%;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s ease;
 }
 
 .form-field input[type="text"]:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: rgb(59, 89, 152);
-  box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
 }
 
 .form-field textarea {
@@ -101,11 +104,11 @@
 
 /* Área de Upload de Imagem */
 .image-upload-zone {
-  border: 2px dashed #cbd5e1;
+  border: 2px dashed var(--border-strong);
   border-radius: 6px;
   padding: 28px 16px;
   text-align: center;
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -117,16 +120,16 @@
 
 .image-upload-zone:hover,
 .image-upload-zone.dragging {
-  border-color: rgb(59, 89, 152);
-  background-color: #f0f4ff;
+  border-color: var(--accent);
+  background-color: var(--accent-soft-bg);
 }
 
 .upload-icon {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #e0e7ff;
-  color: rgb(59, 89, 152);
+  background-color: var(--accent-soft-bg-strong);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,20 +137,20 @@
 
 .upload-text-main {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-primary);
   font-size: 0.95rem;
 }
 
 .upload-text-sub {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.8rem;
 }
 
 .image-preview-container {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
 }
 
 .image-preview-header {
@@ -155,10 +158,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
-  background-color: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-default);
   font-size: 0.85rem;
-  color: #475569;
+  color: var(--text-body);
 }
 
 .image-preview-details {
@@ -192,19 +195,19 @@
 }
 
 .btn-preview-action.trocar {
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
 }
 
 .btn-preview-action.trocar:hover {
-  background-color: #eff6ff;
+  background-color: var(--accent-soft-bg);
 }
 
 .btn-preview-action.remover {
-  color: #dc2626;
+  color: var(--danger-text);
 }
 
 .btn-preview-action.remover:hover {
-  background-color: #fee2e2;
+  background-color: var(--danger-soft-bg);
 }
 
 .image-preview-display {
@@ -212,7 +215,7 @@
   justify-content: center;
   align-items: center;
   padding: 12px;
-  background-color: #f1f5f9;
+  background-color: var(--bg-surface-subtle);
   max-height: 320px;
   overflow: hidden;
 }
@@ -227,7 +230,7 @@
 .upload-switch-link {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.8rem;
   cursor: pointer;
   padding: 0;
@@ -237,7 +240,7 @@
 }
 
 .upload-switch-link:hover {
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
 }
 
 .criar-post-actions {
@@ -246,13 +249,13 @@
   gap: 12px;
   margin-top: 10px;
   padding-top: 16px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-default);
 }
 
 .btn-cancelar {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+  border: 1px solid var(--border-strong);
   padding: 10px 18px;
   border-radius: 4px;
   font-size: 0.9rem;
@@ -262,11 +265,11 @@
 }
 
 .btn-cancelar:hover {
-  background-color: #f1f5f9;
+  background-color: var(--bg-surface-subtle);
 }
 
 .btn-publicar {
-  background-color: rgb(94, 185, 64);
+  background-color: var(--success-bg);
   color: #ffffff;
   border: none;
   padding: 10px 24px;
@@ -280,11 +283,11 @@
 }
 
 .btn-publicar:hover {
-  background-color: #4ea535;
+  background-color: var(--success-hover);
 }
 
 .btn-publicar:disabled {
-  background-color: #94a3b8;
+  background-color: var(--text-subtle);
   cursor: not-allowed;
 }
 

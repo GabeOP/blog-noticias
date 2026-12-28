@@ -19,13 +19,13 @@
 
 .iam-title-group h2 {
   font-size: 1.75rem;
-  color: #1e293b;
+  color: var(--text-heading);
   margin-bottom: 4px;
   font-weight: 600;
 }
 
 .iam-subtitle {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -41,15 +41,15 @@
 }
 
 .iam-alert-success {
-  background-color: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background-color: var(--alert-success-bg);
+  color: var(--alert-success-text);
+  border: 1px solid var(--alert-success-border);
 }
 
 .iam-alert-error {
-  background-color: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background-color: var(--danger-alert-bg);
+  color: var(--danger-alert-text);
+  border: 1px solid var(--danger-alert-border);
 }
 
 .iam-alert-close {
@@ -69,14 +69,14 @@
 }
 
 .iam-stat-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   padding: 16px 20px;
   display: flex;
   align-items: center;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .iam-stat-icon {
@@ -90,20 +90,20 @@
 }
 
 .iam-stat-icon.blue {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--accent);
 }
 
 .iam-stat-icon.green {
-  background-color: rgb(94, 185, 64);
+  background-color: var(--success-bg);
 }
 
 .iam-stat-icon.slate {
-  background-color: rgb(130, 145, 182);
+  background-color: var(--nav-secondary-bg);
 }
 
 .iam-stat-info h3 {
   font-size: 1.5rem;
-  color: #0f172a;
+  color: var(--text-heading);
   margin: 0;
   font-weight: 700;
 }
@@ -111,13 +111,13 @@
 .iam-stat-info p {
   margin: 0;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* Navegação por Abas */
 .iam-tabs-bar {
   display: flex;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-default);
   margin-bottom: 24px;
   gap: 8px;
 }
@@ -131,7 +131,7 @@
   font-weight: 500;
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
@@ -139,18 +139,18 @@
 }
 
 .iam-tab-btn:hover {
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
 }
 
 .iam-tab-btn.active {
-  color: rgb(59, 89, 152);
-  border-bottom: 2px solid rgb(59, 89, 152);
+  color: var(--accent-text);
+  border-bottom: 2px solid var(--accent-text);
   font-weight: 600;
 }
 
 .iam-badge-count {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
   font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 12px;
@@ -170,13 +170,14 @@
 .iam-search-box {
   display: flex;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   padding: 8px 12px;
   gap: 8px;
   flex: 1;
   max-width: 380px;
+  color: var(--text-muted);
 }
 
 .iam-search-box input {
@@ -184,12 +185,13 @@
   outline: none;
   width: 100%;
   font-size: 0.9rem;
-  color: #1e293b;
+  color: var(--text-primary);
+  background: transparent;
 }
 
 /* Botões do Sistema */
 .btn-primary-action {
-  background-color: rgb(59, 89, 152);
+  background-color: var(--accent);
   color: #ffffff;
   border: none;
   padding: 9px 16px;
@@ -204,13 +206,13 @@
 }
 
 .btn-primary-action:hover {
-  background-color: #2e4475;
+  background-color: var(--accent-hover);
 }
 
 .btn-secondary-action {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+  border: 1px solid var(--border-strong);
   padding: 8px 14px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -222,13 +224,13 @@
 }
 
 .btn-secondary-action:hover {
-  background-color: #f1f5f9;
+  background-color: var(--bg-surface-subtle);
 }
 
 .btn-danger-action {
-  background-color: #ffffff;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background-color: var(--bg-surface);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-alert-border);
   padding: 8px 12px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -240,16 +242,16 @@
 }
 
 .btn-danger-action:hover {
-  background-color: #fef2f2;
+  background-color: var(--danger-alert-bg);
 }
 
 /* Tabela de Usuários */
 .iam-table-container {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   overflow-x: auto;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .iam-table {
@@ -260,11 +262,11 @@
 }
 
 .iam-table th {
-  background-color: #f8fafc;
-  color: #475569;
+  background-color: var(--bg-surface-alt);
+  color: var(--text-body);
   font-weight: 600;
   padding: 12px 16px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-default);
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
@@ -272,13 +274,13 @@
 
 .iam-table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle);
   vertical-align: middle;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .iam-table tr:hover {
-  background-color: #fbfcfe;
+  background-color: var(--bg-table-hover);
 }
 
 .user-identity {
@@ -291,8 +293,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #e0e7ff;
-  color: rgb(59, 89, 152);
+  background-color: var(--accent-soft-bg-strong);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -302,12 +304,12 @@
 
 .user-name {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-heading);
 }
 
 .user-email {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .role-badge-list {
@@ -326,21 +328,21 @@
 }
 
 .role-tag.admin {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
+  background-color: var(--danger-soft-bg);
+  color: var(--danger-alert-text);
+  border: 1px solid var(--danger-soft-border-strong);
 }
 
 .role-tag.comum {
-  background-color: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-body);
+  border: 1px solid var(--border-strong);
 }
 
 .role-tag.custom {
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
+  background-color: var(--info-badge-bg);
+  color: var(--info-badge-text);
+  border: 1px solid var(--info-badge-border);
 }
 
 .table-actions {
@@ -356,11 +358,11 @@
 }
 
 .role-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -381,13 +383,13 @@
 
 .role-card-title h4 {
   font-size: 1.05rem;
-  color: #0f172a;
+  color: var(--text-heading);
   margin: 0;
   font-weight: 600;
 }
 
 .role-card-desc {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin-bottom: 16px;
   min-height: 38px;
@@ -395,7 +397,7 @@
 }
 
 .role-permissions-summary {
-  background: #f8fafc;
+  background: var(--bg-surface-alt);
   border-radius: 6px;
   padding: 10px 12px;
   margin-bottom: 16px;
@@ -405,7 +407,7 @@
   margin: 0 0 8px 0;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--text-muted);
   letter-spacing: 0.05em;
 }
 
@@ -416,18 +418,18 @@
 }
 
 .perm-chip {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
   padding: 2px 6px;
   font-size: 0.72rem;
-  color: #334155;
+  color: var(--text-secondary);
   font-family: monospace;
 }
 
 .perm-chip-more {
-  background: #e2e8f0;
-  color: #475569;
+  background: var(--bg-hover);
+  color: var(--text-body);
   border-radius: 4px;
   padding: 2px 6px;
   font-size: 0.72rem;
@@ -438,7 +440,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--border-subtle);
   padding-top: 12px;
 }
 
@@ -449,7 +451,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.45);
+  background-color: var(--bg-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -458,20 +460,21 @@
 }
 
 .iam-modal {
-  background: #ffffff;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 10px;
   width: 100%;
   max-width: 600px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-modal);
   overflow: hidden;
 }
 
 .iam-modal-header {
   padding: 18px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-default);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -480,14 +483,14 @@
 .iam-modal-header h3 {
   margin: 0;
   font-size: 1.15rem;
-  color: #0f172a;
+  color: var(--text-heading);
 }
 
 .btn-close-modal {
   background: none;
   border: none;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -496,8 +499,8 @@
 }
 
 .btn-close-modal:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-surface-subtle);
+  color: var(--text-heading);
 }
 
 .iam-modal-body {
@@ -507,11 +510,11 @@
 
 .iam-modal-footer {
   padding: 14px 24px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-default);
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
 }
 
 /* Formulários do Modal */
@@ -523,7 +526,7 @@
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 
@@ -531,23 +534,25 @@
 .form-group textarea {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   font-size: 0.9rem;
   box-sizing: border-box;
   font-family: inherit;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: rgb(59, 89, 152);
-  box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
 }
 
 .form-group input:disabled {
-  background-color: #f1f5f9;
-  color: #94a3b8;
+  background-color: var(--bg-input-disabled);
+  color: var(--text-subtle);
   cursor: not-allowed;
 }
 
@@ -559,7 +564,7 @@
 }
 
 .role-checkbox-item {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 10px 14px;
   display: flex;
@@ -570,7 +575,7 @@
 }
 
 .role-checkbox-item:hover {
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
 }
 
 .role-checkbox-item input[type="checkbox"] {
@@ -588,35 +593,35 @@
 .role-checkbox-title {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .role-checkbox-desc {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 /* Matriz de Permissões */
 .permission-category {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-default);
   border-radius: 6px;
   margin-bottom: 14px;
   overflow: hidden;
 }
 
 .permission-category-header {
-  background-color: #f8fafc;
+  background-color: var(--bg-surface-alt);
   padding: 10px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-default);
 }
 
 .permission-category-title {
   font-weight: 600;
   font-size: 0.85rem;
-  color: #334155;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -625,7 +630,7 @@
 .permission-category-actions button {
   background: none;
   border: none;
-  color: rgb(59, 89, 152);
+  color: var(--accent-text);
   font-size: 0.75rem;
   cursor: pointer;
   padding: 2px 6px;
@@ -640,7 +645,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .permission-item:last-child {
@@ -658,13 +663,13 @@
   font-family: monospace;
   font-weight: 600;
   font-size: 0.82rem;
-  color: #1e293b;
+  color: var(--text-primary);
   display: block;
 }
 
 .perm-label-desc {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin-top: 2px;
   display: block;
 }
@@ -673,13 +678,13 @@
 .iam-empty-state {
   text-align: center;
   padding: 48px 20px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .iam-loading {
   text-align: center;
   padding: 40px;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
@@ -722,4 +727,3 @@
     padding: 12px;
   }
 }
-

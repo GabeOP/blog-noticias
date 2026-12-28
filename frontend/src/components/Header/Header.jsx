@@ -12,6 +12,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import './Header.css';
 
 export const Header = () => {
@@ -79,6 +80,8 @@ export const Header = () => {
 
         {/* Ações Desktop */}
         <nav className="header-desktop-nav" aria-label="Navegação principal">
+          <ThemeToggle variant="header" />
+
           {canCreatePost && (
             <Link to="/adm/criar-post" className="header-btn-create">
               <Plus size={15} />
@@ -139,16 +142,19 @@ export const Header = () => {
           </div>
         </nav>
 
-        {/* Botão Hambúrguer Mobile */}
-        <button
-          type="button"
-          className={`header-mobile-toggle ${mobileMenuOpen ? 'open' : ''}`}
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        {/* Controles Mobile */}
+        <div className="header-mobile-controls">
+          <ThemeToggle variant="header" />
+          <button
+            type="button"
+            className={`header-mobile-toggle ${mobileMenuOpen ? 'open' : ''}`}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </header>
 
       {/* Dropdown vertical Mobile */}
